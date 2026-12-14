@@ -2,7 +2,7 @@
 
 ## Current status
 
-Career timeline correction, founder profile link update and final readiness review are complete. Local preview: **http://127.0.0.1:5173/**. Vite is running in the local browser; the Cloudflare Worker API is currently stopped. No real email, production setup, account creation, paid plan, automatic billing, repository publication, push, purchase or deployment occurred. Changes remain uncommitted on `main`.
+Career timeline correction, founder profile link update, final website review and approved source publishing are complete. Local preview: **http://127.0.0.1:5173/**. The Cloudflare Worker API is stopped. The reviewed website source is pushed to `origin/main` at commit `ee6812d408926f08fd3d4c27114cf91912c9fa67`. GitHub Pages is disabled; no production deployment, real email, paid plan, automatic billing, purchase or domain setup occurred.
 
 ## Career timeline correction
 
@@ -63,18 +63,18 @@ Career timeline correction, founder profile link update and final readiness revi
 - SEO titles and descriptions were present across the reviewed routes. A canonical URL remains intentionally unset until a verified domain is configured.
 - `npm run lint`, `npm run build`, all 9 existing API tests and `git diff --check` passed during this review. No code defect was found that required a fix.
 
-## Public GitHub repository and pre-publish security review
+## GitHub repository and pre-publish security review
 
-- Created and verified the new **public, empty** repository: https://github.com/Alamgir00/kolkata-ai-cloud-engineering-academy.
+- Created and verified the **public** repository: https://github.com/Alamgir00/kolkata-ai-cloud-engineering-academy.
 - `gh auth status` verified the GitHub CLI account as `Alamgir00` once network access was available. The sandboxed check could not resolve GitHub's API; no credential value was exposed in this report.
-- The exact repository did not exist before creation. It is public, has no commits/files yet, and `has_pages` is false. No README, local Git remote, source tree, or code was added. No push or deployment occurred.
+- The exact repository did not exist before creation. The reviewed source commit `ee6812d408926f08fd3d4c27114cf91912c9fa67` is now on `main`; GitHub's commit SHA matched the local SHA. The local `origin` URL points to this exact repository. `has_pages` is false. No deployment occurred.
 - Audited 34 unignored working-tree file candidates and the existing commit's 20 blobs. Known token/private-key/provider-key patterns and credential assignments were not found. `gitleaks`/`trufflehog` are not installed, so this was a targeted pattern scan, not an exhaustive guarantee. No `.env` or `.dev.vars` secret file is in the publish candidate list; only `.env.example` and `.dev.vars.example` are candidates, with configuration placeholders. `.gitignore` excludes `.env*` except `.env.example`, `.dev.vars*` except `.dev.vars.example`, `.wrangler`, `node_modules`, and `dist`.
 - Public profile name, career summary and user-supplied professional URLs remain in the website as intended. No personal phone, personal email, birthday, private document, or employer logo is configured for publication.
-- **Deployment blocker before any future push:** `.github/workflows/deploy.yml` runs on pushes to `main`, requests Pages deployment permissions, and deploys GitHub Pages. Pages is disabled on the new empty repository and this workflow has not run. Before a future push, this workflow must be removed/disabled or separately approved; push and deployment still require your separate approval.
+- **Deployment safety:** Removed `.github/workflows/deploy.yml` in the published commit. GitHub Pages remains disabled and no workflow deployment ran. Production deployment is still unapproved.
 
 ### Working-tree files reviewed as possible future publish candidates
 
-No files from this list have been uploaded. Review scope (34 files):
+This is the pre-publish review scope (34 paths). The listed deployment workflow was deleted rather than uploaded; the other reviewed source/configuration/documentation files are in the approved source commit:
 
 ```text
 .dev.vars.example
@@ -120,7 +120,7 @@ wrangler.jsonc
 - Extended `.gitignore` for local `.db`, `.sqlite`, `.sqlite3`, and journal/WAL/SHM files. Existing rules continue to exclude real `.env`/`.dev.vars`, `.wrangler`, `node_modules`, and `dist`; the environment example files contain blank/template values only.
 - Re-ran lint, production build, and the existing API test suite: all passed; 9 API tests passed. `git diff --check` passed.
 - Final working-tree secret scan found no known secret patterns or personal contact details. Test fixtures use reserved `.test` email domains; no personal email is present.
-- Source commit ID and remote verification will be recorded after the approved push completes. No production deployment, paid service, domain purchase, or email activation is approved or performed.
+- Source commit `ee6812d408926f08fd3d4c27114cf91912c9fa67` was pushed to `origin/main` and verified through GitHub's API. The remote reports public visibility and `has_pages=false`. No production deployment, paid service, domain purchase, or email activation is approved or performed.
 
 ## Remaining information from the owner
 
@@ -149,4 +149,4 @@ The Worker API is independent of the React website, and the enquiry contract can
 5. Finalize privacy notice, retention/deletion plan, admin access, backups/restore and production monitoring.
 6. Confirm the public business/contact information and any title-to-verify qualifications before representing them as final.
 
-No deployment, publication, push, paid activation or purchase has been performed. Wait for owner review and approval before public release.
+The approved GitHub source publication is complete. No production deployment, paid activation, purchase, domain setup, or real email sending has been performed. Wait for separate owner approval before any production deployment or paid service activation.
