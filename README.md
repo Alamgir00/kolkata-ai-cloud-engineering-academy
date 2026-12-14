@@ -1,61 +1,73 @@
-# KACEA — Kolkata AI & Cloud Engineering Academy
+# KACEA Academy
 
-A standalone, responsive academy website for AI, cloud, DevOps and SRE training in Kolkata. Built with React, TypeScript and Vite for static GitHub Pages hosting.
+KACEA is a responsive React/TypeScript website with a backend enquiry API. The current approach keeps launch costs low while separating the frontend from the API so a future Android/iOS app can reuse the backend.
+
+## Project map
+
+```text
+src/                    Website frontend, routes, forms, styles, academy configuration
+backend/src/            Cloudflare Worker API, validation, D1 store, Resend adapter, email templates
+backend/migrations/     D1 database schema and migrations
+backend/test/           API and provider tests using in-memory SQLite and mocks
+public/                 Static assets, robots.txt and sitemap
+*.jsonc / *.config.*    Tool and local/Worker configuration
+*.example               Safe environment templates; no real secrets
+README.md               Entry point and local commands
+ARCHITECTURE.md         System and API design, present and planned
+ENVIRONMENT_SETUP.md    Local setup and later activation checklist
+PRIVACY_AND_DATA_HANDLING.md  Fields, consent, retention, deletion and security gaps
+FUTURE_ROADMAP.md       Incremental growth toward a learning platform/mobile app
+PROJECT_STATUS.md       Current implementation and verification status
+```
+
+Existing code remains in its current locations so current Vite, Worker, and migration paths continue working. `backend/migrations/` is the database section; frontend/backend/config/documentation/tests are mapped above.
 
 ## Run locally
 
+Use Node.js 22 or a compatible current LTS version.
+
 ```sh
-npm install
+npm ci
+npx wrangler d1 migrations apply kacea-enquiries --local
+npm run dev:api
+```
+
+In another terminal:
+
+```sh
 npm run dev
 ```
 
-## Build and lint
+Open the URL Vite prints (normally `http://localhost:5173`). Vite proxies `/api` to the local Worker at port 8787. No `.dev.vars` file is needed for mock/pending mode. Without Resend configuration, local submissions are stored in local D1 and show `not_configured`; no email is sent. Local D1 files are under ignored `.wrangler/`.
+
+## Checks
 
 ```sh
 npm run lint
 npm run build
+npm run test:api
 ```
 
-## Update academy details
+API tests use an in-memory SQLite-compatible D1 test adapter and mocked email provider/fetch. They do not send real email. Read [PROJECT_STATUS.md](PROJECT_STATUS.md) for the latest observed results.
 
-Edit [`src/config.ts`](src/config.ts). This is the central source for academy identity, location, contact details, trainer profile, demo availability and program information.
+## Main documentation
 
-- Set `contacts.whatsapp` to the confirmed WhatsApp number in international digits only (no `+` or spaces). Until then, forms clearly say that the WhatsApp destination is not configured. They do not send data to a server.
-- Add the confirmed phone, email and classroom address before publishing contact routes or map links.
-- Replace trainer fields only with verified information and a supplied photograph.
-- Update proposed demo timing, address, delivery mode and availability after they are confirmed.
-- Course duration, fees and certifications are intentionally not invented.
-- Student enquiry forms validate in the browser and open a prefilled WhatsApp draft after a number is configured. Nothing is stored by this static site. A future backend could use a serverless function (for example, Cloudflare Workers or a GitHub-backed form provider) after selecting a privacy and retention policy.
+- [Architecture and API](ARCHITECTURE.md)
+- [Environment setup and configuration checklist](ENVIRONMENT_SETUP.md)
+- [Privacy and data handling](PRIVACY_AND_DATA_HANDLING.md)
+- [Future roadmap](FUTURE_ROADMAP.md)
+- [Project status](PROJECT_STATUS.md)
 
-## GitHub Pages
+## Cost and launch boundaries
 
-The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds on pushes to `main`, sets the repository base path, preserves direct course routes, and deploys to Pages. Enable **Settings → Pages → Build and deployment → GitHub Actions** in the repository.
+The current design targets the free tiers of Cloudflare Workers/D1 and Resend. No account, paid plan, billing setting, production database, or production Worker is configured. Keep Resend on its Free plan; do not enable pay-as-you-go or automatic billing. Free quotas and provider terms may change. The site can be reviewed locally without supplying business secrets. No WhatsApp automation, phone calls, student accounts, payments, or mobile app are active.
 
-For local repository-path preview:
+GitHub Pages workflow configuration exists, but this task does not publish or deploy. The workflow's pre-existing triggers are documented in the project setup; do not push or manually run deployment until separately approved.
 
-```sh
-VITE_BASE_PATH=/kolkata-ai-cloud-engineering-academy/ npm run build
-```
+## Website content
 
-The custom domain `kacea.in` is a future proposal only. Configure DNS, Pages custom-domain settings, canonical metadata and the `robots.txt` sitemap URL after ownership and hosting are confirmed. No analytics, advertising pixels, paid integrations or credentials are included.
-
-Optional Google Analytics, Google Ads conversion and Meta Pixel ID slots are reserved in `academy.tracking` in [`src/config.ts`](src/config.ts). They are intentionally empty, and no tracking scripts load. Obtain approval and configure an appropriate privacy notice before implementing or activating any tracker.
-
-## Structure
-
-```text
-src/
-  config.ts       Academy configuration, courses, methodology, projects and FAQ
-  main.tsx        Shared layout, route views, forms and interactions
-  styles.css      Responsive dark navy design system
-public/
-  favicon.svg     KACEA mark
-  og-cover.svg    Social sharing artwork
-  robots.txt
-  sitemap.xml
-.github/workflows/deploy.yml
-```
-
-## Future roadmap
-
-Student dashboard, LMS, payments, login, progress, attendance, batch scheduling, learning materials and certificates are outside version one.
+- Five programs: Advanced AI Engineering, Agentic AI Engineering, Production AI Engineering, DevOps & SRE Engineering, and Cloud & Multi-Cloud Engineering. Existing course slugs are retained for direct-link compatibility.
+- The founder/trainer profile and timeline use the details supplied by the trainer. AWS credential and ongoing MS programme titles remain explicitly marked for verification; no employer or school logos/endorsement claims are used.
+- Six project studio briefs include a system flow, objectives, prerequisites, stack, implementation, repository structure, labs, test plan, failure simulation, troubleshooting/RCA, security, deployment, monitoring, optimization, runbooks, presentation and a 100% suggested rubric.
+- Each track is labeled an industry-inspired training project. Synthetic datasets and simulated systems are the default. No real-client deployment is claimed.
+- Suggested foundations-to-advanced learning path and course-to-capstone mapping are included. Student accounts, enrolment, LMS, payment, attendance, certificates and mobile apps remain future roadmap items.

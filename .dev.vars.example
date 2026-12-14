@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local Worker development. Never commit .dev.vars.
+# Leave the Resend key unset to test pending configuration with no email sent.
+ALLOWED_ORIGINS=http://127.0.0.1:5173,http://localhost:5173
+EMAIL_FROM=
+ADMIN_EMAIL=
+# RESEND_API_KEY= only add after a Resend free account and verified sender domain are ready.

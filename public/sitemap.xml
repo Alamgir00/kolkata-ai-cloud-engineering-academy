@@ -1,10 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://kacea.in/</loc></url>
-  <url><loc>https://kacea.in/courses/ai-engineering-python</loc></url>
-  <url><loc>https://kacea.in/courses/agentic-ai-engineering</loc></url>
-  <url><loc>https://kacea.in/courses/ai-agent-development</loc></url>
-  <url><loc>https://kacea.in/courses/devops-sre-engineering</loc></url>
-  <url><loc>https://kacea.in/courses/cloud-multicloud-engineering</loc></url>
-  <url><loc>https://kacea.in/demo-january-2027</loc></url>
+  <!-- Absolute page URLs will be listed here after the academy's public domain is verified. -->
 </urlset>
